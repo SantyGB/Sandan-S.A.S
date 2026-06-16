@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base ─────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void-900 text-zinc-100 font-sans antialiased;
+    background-color: #0a0a0f;
+  }
+
+  /* Scrollbar neón */
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #22d3ee, #e879f9);
+    border-radius: 3px;
+  }
+}
+
+/* ─── Components ────────────────────────────────────────────── */
+@layer components {
+
+  /* Glassmorphism card */
+  .glass-card {
+    background: rgba(17, 17, 24, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(34, 211, 238, 0.12);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  /* Botón primario neón */
+  .btn-neon-cyan {
+    @apply relative inline-flex items-center gap-2 px-6 py-3 font-semibold text-void-900 rounded-lg
+           bg-neon-cyan overflow-hidden transition-all duration-300;
+    box-shadow: 0 0 20px rgba(34,211,238,0.35), 0 0 60px rgba(34,211,238,0.1);
+  }
+  .btn-neon-cyan:hover {
+    box-shadow: 0 0 30px rgba(34,211,238,0.6), 0 0 80px rgba(34,211,238,0.25);
+    transform: translateY(-1px);
+  }
+  .btn-neon-cyan::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.25) 50%, transparent 70%);
+  }
+  .btn-neon-cyan:hover::after { opacity: 1; }
+
+  /* Botón secundario ghost */
+  .btn-ghost-neon {
+    @apply relative inline-flex items-center gap-2 px-6 py-3 font-semibold text-neon-cyan rounded-lg
+           border border-neon-cyan/30 bg-neon-cyan/5 transition-all duration-300;
+  }
+  .btn-ghost-neon:hover {
+    @apply bg-neon-cyan/10 border-neon-cyan/60;
+    box-shadow: 0 0 20px rgba(34,211,238,0.2);
+  }
+
+  /* Badge neón */
+  .badge-neon {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-medium
+           text-neon-cyan bg-neon-cyan/10 border border-neon-cyan/25;
+  }
+
+  /* Línea divisora con gradiente */
+  .divider-neon {
+    @apply w-full h-px;
+    background: linear-gradient(90deg, transparent, rgba(34,211,238,0.4), rgba(232,121,249,0.4), transparent);
+  }
+
+  /* Grid overlay */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(34,211,238,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Texto con gradiente neón */
+  .text-neon-gradient {
+    background: linear-gradient(135deg, #22d3ee 0%, #e879f9 50%, #22d3ee 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: border-flow 4s ease infinite;
+  }
+
+  /* Dot de estado activo */
+  .status-dot {
+    @apply w-2 h-2 rounded-full bg-neon-lime;
+    box-shadow: 0 0 8px rgba(163,230,53,0.8);
+    animation: glow-pulse-cyan 2s ease-in-out infinite;
+  }
+}
+
+/* ─── Utilities ─────────────────────────────────────────────── */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+
+  /* Animation delays */
+  .animation-delay-2000 { animation-delay: 2s; }
+  .animation-delay-1000 { animation-delay: 1s; }
+  .animation-delay-500  { animation-delay: 0.5s; }
+
+  /* Scanline effect para hero */
+  .scanline-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+  .scanline-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(34,211,238,0.6), transparent);
+    animation: scanline 8s linear infinite;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Glow borders */
+  .border-neon-cyan    { border-color: rgba(34,211,238,0.35); }
+  .border-neon-fuchsia { border-color: rgba(232,121,249,0.35); }
+
+  /* Typing animation dots */
+  .typing-dot-1 { animation-delay: 0s; }
+  .typing-dot-2 { animation-delay: 0.2s; }
+  .typing-dot-3 { animation-delay: 0.4s; }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

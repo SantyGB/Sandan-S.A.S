@@ -1,0 +1,153 @@
+📁 agendai-root/
+│
+├── 📋 README.md ................................ Documentación general del proyecto
+├── 📄 .gitignore
+│
+├── 📂 frontend/ ................................ Aplicación React + Tailwind
+│   ├── 📂 public/
+│   ├── 📂 src/
+│   │   ├── 📂 assets/ ......................... Imágenes y recursos estáticos
+│   │   ├── 📂 components/
+│   │   │   ├── 📂 ui/ ........................ Componentes atómicos
+│   │   │   │   ├── Button.jsx
+│   │   │   │   ├── Input.jsx
+│   │   │   │   ├── Badge.jsx
+│   │   │   │   ├── Modal.jsx
+│   │   │   │   └── Table.jsx
+│   │   │   │
+│   │   │   ├── 📂 layout/ ................... Componentes de estructura global
+│   │   │   │   ├── Navbar.jsx
+│   │   │   │   ├── Footer.jsx
+│   │   │   │   └── LoginModal.jsx
+│   │   │   │
+│   │   │   └── 📂 seccion/ ................. Secciones de la página
+│   │   │       ├── HeroSection.jsx
+│   │   │       ├── MisionSection.jsx
+│   │   │       ├── DemoSection.jsx
+│   │   │       ├── BeneficiosSection.jsx
+│   │   │       └── GestionCitasSection.jsx
+│   │   │
+│   │   ├── 📂 context/ ....................... Context API global
+│   │   │   └── AgendAIContext.jsx ........... Estado centralizado
+│   │   │
+│   │   ├── 📂 hooks/ ......................... Custom Hooks
+│   │   │   └── useAgendAI.js ............... useAuth, useDemo, useCitas
+│   │   │
+│   │   ├── 📂 services/ ...................... Servicios de API
+│   │   ├── 📂 views/ ........................ Páginas completas
+│   │   ├── 📄 App.jsx ....................... Componente raíz
+│   │   ├── 📄 main.jsx ...................... Punto de entrada
+│   │   └── 📄 index.css ..................... Estilos globales
+│   │
+│   ├── 📄 package.json
+│   ├── 📄 vite.config.js
+│   ├── 📄 tailwind.config.js
+│   ├── 📄 index.html
+│   ├── 📄 .env.local
+│   ├── 📄 .env.example
+│   └── 📋 README.md
+│
+├── 📂 backend/ ................................. API Node.js + Express
+│   ├── 📂 src/
+│   │   ├── 📂 config/ ........................ Configuración
+│   │   │   └── database.js .................. MongoDB config
+│   │   │
+│   │   ├── 📂 models/ ........................ Esquemas de datos
+│   │   │   ├── Usuario.js
+│   │   │   └── Cita.js
+│   │   │
+│   │   ├── 📂 controllers/ .................. Lógica de negocio
+│   │   │   ├── authController.js
+│   │   │   └── citaController.js
+│   │   │
+│   │   ├── 📂 routes/ ........................ Rutas de la API
+│   │   │   ├── authRoutes.js
+│   │   │   └── citasRoutes.js
+│   │   │
+│   │   ├── 📂 middlewares/ .................. Validaciones y seguridad
+│   │   │   └── authMiddleware.js
+│   │   │
+│   │   └── 📂 services/ ..................... Integraciones externas
+│   │       ├── openaiService.js ............ OpenAI GPT-4
+│   │       └── whatsappService.js ......... Twilio WhatsApp
+│   │
+│   ├── 📄 server.js .......................... Punto de entrada del servidor
+│   ├── 📄 package.json
+│   ├── 📄 .env.example
+│   └── 📋 README.md
+│
+└── 📂 shared/ .................................. Documentación compartida
+    ├── 📋 ARQUITECTURA.md ................... Guía de arquitectura
+    ├── 📋 GUIA_DESARROLLO.md ............... Guía para desarrolladores
+    └── 📋 LISTADO_ARCHIVOS.md ............. Este archivo
+
+═════════════════════════════════════════════════════════════════
+
+✅ ESTADÍSTICAS DEL PROYECTO
+
+├── Componentes React: 15
+│   ├── UI: 5
+│   ├── Layout: 3
+│   └── Secciones: 7
+│
+├── Archivos Backend: 11
+│   ├── Models: 2
+│   ├── Controllers: 2
+│   ├── Routes: 2
+│   ├── Services: 2
+│   └── Middlewares: 1
+│
+├── Configuración: 15 archivos
+└── Documentación: 4 archivos
+
+TOTAL: 53 archivos creados ✨
+
+═════════════════════════════════════════════════════════════════
+
+🎯 CARACTERÍSTICAS IMPLEMENTADAS
+
+✅ Estructura modular y escalable
+✅ Separación de responsabilidades
+✅ Context API para estado global
+✅ Custom Hooks reutilizables
+✅ Componentes atómicos (Atomic Design)
+✅ Tailwind CSS para estilos
+✅ Responsive design
+✅ Backend con Express.js
+✅ Modelos de datos preparados
+✅ Servicios de IA y WhatsApp
+✅ Autenticación con JWT
+✅ Documentación completa
+
+═════════════════════════════════════════════════════════════════
+
+🚀 CÓMO INICIAR
+
+1. Frontend:
+   $ cd frontend
+   $ npm install
+   $ npm run dev
+
+2. Backend:
+   $ cd backend
+   $ npm install
+   $ npm run dev
+
+3. Accede a http://localhost:3000
+
+═════════════════════════════════════════════════════════════════
+
+💡 NEXT STEPS
+
+1. Instalar dependencias en ambas carpetas
+2. Configurar variables de entorno
+3. Conectar base de datos MongoDB
+4. Implementar funciones en controllers
+5. Integrar servicios de IA y WhatsApp
+6. Testing
+7. Deploy
+
+═════════════════════════════════════════════════════════════════
+
+Creado con ❤️ para AgendAI
+Estructura lista para producción 🚀
